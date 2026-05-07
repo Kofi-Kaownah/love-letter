@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love System 💌</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:Arial;
+background:linear-gradient(135deg,#fff0f5,#ffd6e7);
+}
+
+/* ===== TOP BAR ===== */
+#relContainer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:#ff4d6d;
+color:white;
+padding:10px;
+z-index:999;
+}
+
+#relBar{
+width:100%;
+height:10px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+margin-top:5px;
+}
+
+#relFill{
+height:100%;
+width:50%;
+background:#2b0a12;
+transition:0.3s ease;
+}
+
+/* ===== ENVELOPE ===== */
+.wrapper{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.envelope{
+width:340px;
+height:220px;
+position:relative;
+cursor:pointer;
+}
+
+.base{
+position:absolute;
+width:100%;
+height:100%;
+background:#ff9ebc;
+border-radius:12px;
+}
+
+.flap{
+position:absolute;
+top:0;
+border-left:170px solid transparent;
+border-right:170px solid transparent;
+border-top:120px solid #ff4d6d;
+}
+
+/* ===== LETTER ===== */
+#letter{
+position:fixed;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:20px;
+border-radius:12px;
+display:none;
+text-align:center;
+width:300px;
+z-index:10;
+}
+
+#letter.show{display:block;}
+
+#loveMsg{
+margin-top:10px;
+font-size:14px;
+color:#ff4d6d;
+min-height:20px;
+}
+
+#yesMsg{
+margin-top:10px;
+font-size:13px;
+color:#ff4d6d;
+min-height:18px;
+}
+
+/* ===== BUTTONS ===== */
+button{
+border:none;
+border-radius:20px;
+padding:10px 14px;
+margin:5px;
+cursor:pointer;
+font-family:cursive;
+}
+
+#yesBtn{background:#ff4d6d;color:white;}
+#noBtn{background:#ffe0e9;color:#2b0a12;}
+
+/* ===== CLOSE ===== */
+#closeEnvelopeBtn{
+position:fixed;
+bottom:20px;
+left:20px;
+padding:8px 12px;
+border:none;
+border-radius:10px;
+background:white;
+color:#ff4d6d;
+border:1px solid #ff4d6d;
+cursor:pointer;
+z-index:9999;
+}
+
+/* ===== BACK BUTTON ===== */
+.backBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+padding:8px 12px;
+border:none;
+border-radius:10px;
+background:white;
+color:#ff4d6d;
+border:1px solid #ff4d6d;
+cursor:pointer;
+z-index:10001;
+}
+
+/* ===== WARNING ===== */
+#warning{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+padding:20px;
+border-radius:12px;
+background:rgba(255,0,80,0.9);
+color:white;
+display:none;
+z-index:9999;
+animation:shake 0.12s infinite;
+}
+
+@keyframes shake{
+0%{transform:translate(-50%,-50%) translate(2px,2px);}
+25%{transform:translate(-50%,-50%) translate(-2px,2px);}
+50%{transform:translate(-50%,-50%) translate(2px,-2px);}
+75%{transform:translate(-50%,-50%) translate(-2px,-2px);}
+100%{transform:translate(-50%,-50%) translate(2px,2px);}
+}
+
+/* ===== ERROR ===== */
+#errorScreen{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:black;
+color:red;
+font-size:50px;
+z-index:10000;
+animation:glitch 0.1s infinite;
+}
+
+/* ===== END SCREEN ===== */
+#loveEndScreen{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:40px;
+color:white;
+background:radial-gradient(circle,#ff4d6d,#ff9ebc,#ffd6e7);
+overflow:hidden;
+z-index:10000;
+}
+
+/* ===== FX ===== */
+.fx{
+position:absolute;
+font-size:22px;
+animation:float 2s linear forwards;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-250px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PROGRESS -->
+<div id="relContainer">
+<div>💖 Relationship: <span id="percent">50%</span></div>
+<div id="relBar"><div id="relFill"></div></div>
+</div>
+
+<div id="warning"></div>
+
+<!-- ENVELOPE -->
+<div class="wrapper">
+<div class="envelope" id="envelope">
+<div class="base"></div>
+<div class="flap"></div>
+</div>
+</div>
+
+<!-- LETTER -->
+<div id="letter">
+
+<h3>💌 For My Baby</h3>
+<p>Hey baby, I just want you to know I really like you a lot. You make my days feel lighter and happier just by being there. Even on normal days, you somehow make everything better without doing anything big.
+
+I appreciate you more than I say, and I’m really thankful for you. Please take care of yourself always, okay? Eat well, rest well, and don’t forget you’re important to me. Iloveyouuuu 😘😘😘<hr>Do you love me backk?? (⁠人⁠ ⁠•͈⁠ᴗ⁠•͈⁠)
+</p>
+
+<div id="loveMsg"></div>
+
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No</button>
+
+<div id="yesMsg"></div>
+
+</div>
+
+<button id="closeEnvelopeBtn">Close ❌</button>
+
+<!-- ERROR -->
+<div id="errorScreen">
+<div>ERROR</div>
+<p style="font-size:16px;color:white;">
+    Relationship reached 0% or You clicked too much. I told you to stop ಠ⁠ ⁠೧⁠ ⁠ಠ
+</p>
+<button class="backBtn" onclick="resetAll()">Back</button>
+</div>
+
+<!-- END -->
+<div id="loveEndScreen">
+💖 I LOVE YOU 💖
+<div id="finalText"></div>
+<p style="font-size:16px;color:white;">
+    Relationship reached 100%. You’ll get lots of kisses and hugs from me !
+</p>
+<button class="backBtn" onclick="resetAll()">Back</button>
+</div>
+
+<!-- SECRET MODE -->
+<div id="secretScreen" style="
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#120018;
+color:white;
+z-index:10002;
+text-align:center;
+padding:20px;
+">
+
+<h2>💖 SECRET MODE 💖</h2>
+<p id="quizQ"></p>
+
+<div id="answers"></div>
+
+<button class="backBtn" onclick="closeSecret()">Back</button>
+
+</div>
+
+<script>
+
+let relationship=50;
+let overflow=0;
+
+/* YES messages */
+const yesMsg=document.getElementById("yesMsg");
+const yesLines=[
+"aw... 💖",
+"say it again 🥺",
+"iloveyouuu 💞",
+"okay... ❤️",
+"is that true? 💘"
+];
+
+/* QUIZ */
+let secret=false;
+let qIndex=0;
+let score=0;
+
+const quiz=[
+{q:"What’s my fav colour?",a:["Black","Red","Blue"],c:1},
+{q:"What do i hate the most?",a:["Frogs","Garlic/Onions","Men"],c:2},
+{q:"Do i love you?",a:["Yes","No","Maybe"],c:0},
+{q:"How much do you think i miss you?",a:["0%","50%","101%"],c:2},
+{q:"Are you gay?",a:["Yes","No","Maybe"],c:0},
+{q:"My favourite genre",a:["Romance","Sci-fi","Horror"],c:2},
+{q:"How long will you love me?",a:["Tomorrow","Next Year","Until you die"],c:2},
+{q:"Am i important to you?",a:["Yes","No","Maybe"],c:0},
+{q:"Why did i like about u?",a:["Nothing","Everything","Who knows?"],c:1},
+{q:"Iloveyou",a:["Iloveyoutoo","Iloveyousomuch","Iloveyoumore"],c:2}
+];
+
+const fill=document.getElementById("relFill");
+const percent=document.getElementById("percent");
+const warning=document.getElementById("warning");
+const letter=document.getElementById("letter");
+
+/* OPEN LETTER */
+document.getElementById("envelope").onclick=()=>{
+letter.classList.add("show");
+};
+
+/* CLOSE */
+document.getElementById("closeEnvelopeBtn").onclick=()=>{
+letter.classList.remove("show");
+};
+
+/* YES */
+document.getElementById("yesBtn").onclick=()=>{
+relationship+=10;
+if(relationship>100)relationship=100;
+
+yesMsg.innerText=yesLines[Math.floor(Math.random()*yesLines.length)];
+update();
+};
+
+/* NO */
+document.getElementById("noBtn").onclick=()=>{
+relationship-=12;
+if(relationship<0)relationship=0;
+update();
+};
+
+/* OVERFLOW + EMOJIS */
+document.body.addEventListener("click",(e)=>{
+if(e.target.tagName==="BUTTON")return;
+
+overflow++;
+
+spawnEmoji(e.clientX,e.clientY);
+
+if(overflow===10)showWarning("⚠ baby.. that's too much..");
+if(overflow===18)showWarning("⚠ baby, enough.");
+if(overflow>=25)triggerError();
+});
+
+function spawnEmoji(x,y){
+const emojis=["💖","💋","💕","💞","💘","✨","🥺"];
+const el=document.createElement("div");
+el.className="fx";
+el.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+el.style.left=x+"px";
+el.style.top=y+"px";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),2000);
+}
+
+function showWarning(text){
+warning.innerText=text;
+warning.style.display="block";
+setTimeout(()=>warning.style.display="none",1200);
+}
+
+/* ERROR */
+function triggerError(){
+document.getElementById("errorScreen").style.display="flex";
+}
+
+/* UPDATE */
+function update(){
+fill.style.width=relationship+"%";
+percent.innerText=Math.floor(relationship)+"%";
+
+if(relationship<=0){
+triggerError();
+}
+
+if(relationship>=100){
+document.getElementById("loveEndScreen").style.display="flex";
+document.getElementById("finalText").innerText="(⁠ ⁠◜⁠‿⁠◝⁠ ⁠)⁠♡";
+}
+}
+
+/* DECAY */
+setInterval(()=>{
+relationship-=1;
+if(relationship<0)relationship=0;
+update();
+},2000);
+
+update();
+
+/* RESET */
+function resetAll(){
+relationship=50;
+overflow=0;
+
+document.getElementById("errorScreen").style.display="none";
+document.getElementById("loveEndScreen").style.display="none";
+letter.classList.remove("show");
+
+warning.style.display="none";
+yesMsg.innerText="";
+
+update();
+}
+
+/* SECRET MODE (LONG PRESS YES) */
+const yesBtn=document.getElementById("yesBtn");
+
+let holdTimer;
+
+yesBtn.addEventListener("mousedown",startHold);
+yesBtn.addEventListener("touchstart",startHold);
+
+yesBtn.addEventListener("mouseup",cancelHold);
+yesBtn.addEventListener("touchend",cancelHold);
+
+function startHold(){
+holdTimer=setTimeout(openSecret,800);
+}
+
+function cancelHold(){
+clearTimeout(holdTimer);
+}
+
+function openSecret(){
+secret=true;
+qIndex=0;
+score=0;
+
+document.getElementById("secretScreen").style.display="flex";
+loadQ();
+}
+
+function loadQ(){
+const q=quiz[qIndex];
+
+document.getElementById("quizQ").innerText=q.q;
+
+const ans=document.getElementById("answers");
+ans.innerHTML="";
+
+q.a.forEach((text,i)=>{
+const b=document.createElement("button");
+b.innerText=text;
+b.onclick=()=>check(i);
+ans.appendChild(b);
+});
+}
+
+function check(i){
+if(i===quiz[qIndex].c)score++;
+
+qIndex++;
+
+if(qIndex>=quiz.length){
+endSecret();
+}else{
+loadQ();
+}
+}
+
+function endSecret(){
+document.getElementById("quizQ").innerHTML=
+`💖 Score: ${score}/10<br>💋 ${score} kisses earned`;
+
+document.getElementById("answers").innerHTML="";
+}
+
+function closeSecret(){
+secret=false;
+document.getElementById("secretScreen").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
